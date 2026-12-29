@@ -24,7 +24,7 @@ PREFIX="${PREFIX:-/data/data/com.termux/files/usr}"
 DEST="$PREFIX/bin/iiab-termux"
 STATE_DIR="${HOME}/.iiab-android"
 BACKUP_DIR="${STATE_DIR}/termux"
-BUNDLE_PRIMARY="https://raw.githubusercontent.com/iiab/iiab-android/main/iiab-termux"
+BUNDLE_PRIMARY="https://raw.githubusercontent.com/ushideshi/iiab-android/main/iiab-termux"
 mkdir -p "$BACKUP_DIR"
 
 # Migrate pre-existing backups that were left in $PREFIX (old behavior).
