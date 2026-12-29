@@ -44,8 +44,8 @@ proot_install_iiab_safe() {
 
   local help
   help="$(proot-distro install --help 2>&1 || true)"
-  if ! printf '%s\n' "$help" | grep -q -- '--override-alias'; then
-    warn_red "proot-distro is too old (missing --override-alias). Please upgrade Termux packages and retry."
+  if ! printf '%s\n' "$help" | grep -q -- '--name'; then
+    warn_red "proot-distro is too old (missing --name). Please upgrade Termux packages and retry."
     return 1
   fi
 
@@ -53,7 +53,7 @@ proot_install_iiab_safe() {
     log_yel "Headless mode: Using tmux to provide a virtual PTY to PRoot..."
     have tmux || termux_apt install tmux >/dev/null 2>&1 || true
     # Launch proot-distro encapsulated in a virtual session (real PTY guaranteed)
-    tmux new-session -d -s iiab_setup "proot-distro install --override-alias iiab debian"
+    tmux new-session -d -s iiab_setup "proot-distro install --name iiab debian"
     log "Extracting and configuring base system (this will take a few minutes)..."
     while tmux has-session -t iiab_setup 2>/dev/null; do
         sleep 3
@@ -68,7 +68,7 @@ proot_install_iiab_safe() {
         out="Fatal failure inside the tmux session."
     fi
   else
-    out="$(proot-distro install --override-alias iiab debian 2>&1)"
+    out="$(proot-distro install --name iiab debian 2>&1)"
     rc=$?
   fi
 
@@ -111,7 +111,7 @@ step_iiab_bootstrap_default() {
     if iiab_exists; then
       ok "IIAB Debian already present in proot-distro. Not reinstalling."
     else
-      log "Installing IIAB Debian (proot-distro install --override-alias iiab debian)..."
+      log "Installing IIAB Debian (proot-distro install --name iiab debian)..."
       proot_install_iiab_safe || true
     fi
   fi

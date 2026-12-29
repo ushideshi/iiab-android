@@ -252,7 +252,7 @@ iiab_login() {
   if ! iiab_exists; then
     warn_red "IIAB Debian is not installed in proot-distro (alias 'iiab' missing)."
     warn "Recommended: iiab-termux --all"
-    warn "Or:          proot-distro install --override-alias iiab debian"
+    warn "Or:          proot-distro install --name iiab debian"
     return 1
   fi
 
